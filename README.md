@@ -4,16 +4,55 @@
 
 코덱스가 관계·배치·가독성을 설계할 때 참고하는 지침을 중심으로 구성했다. Azure·AWS·Google Cloud의 [공식 아이콘 자료](references/icons.md)를 참고해 필요한 서비스 아이콘을 선택한다. 예제와 JSON 생성 스크립트는 선택적으로 사용할 수 있다.
 
-| 유형 | 예제 |
-|---|---|
-| 아키텍처 | [PNG](assets/example.png) · [draw.io](assets/example.drawio) · [모델](assets/example.json) |
-| 네트워크 | [PNG](assets/examples/network.png) · [모델](assets/examples/network.json) |
-| 흐름도 | [PNG](assets/examples/flowchart.png) · [모델](assets/examples/flowchart.json) |
-| 시퀀스 | [PNG](assets/examples/sequence.png) · [모델](assets/examples/sequence.json) |
-| ERD | [PNG](assets/examples/erd.png) · [모델](assets/examples/erd.json) |
-| 상태도 | [PNG](assets/examples/state.png) · [모델](assets/examples/state.json) |
-| 조직도 | [PNG](assets/examples/organization.png) · [모델](assets/examples/organization.json) |
-| 마인드맵 | [PNG](assets/examples/mindmap.png) · [모델](assets/examples/mindmap.json) |
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/example.png" alt="아키텍처 다이어그램 예제" width="300"><br>
+      <b>아키텍처</b><br>
+      <a href="assets/example.drawio">draw.io</a> · <a href="assets/example.json">모델</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/examples/network.png" alt="네트워크 다이어그램 예제" width="300"><br>
+      <b>네트워크</b><br>
+      <a href="assets/examples/network.drawio">draw.io</a> · <a href="assets/examples/network.json">모델</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/examples/flowchart.png" alt="흐름도 예제" width="300"><br>
+      <b>흐름도</b><br>
+      <a href="assets/examples/flowchart.drawio">draw.io</a> · <a href="assets/examples/flowchart.json">모델</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/examples/sequence.png" alt="시퀀스 다이어그램 예제" width="300"><br>
+      <b>시퀀스</b><br>
+      <a href="assets/examples/sequence.drawio">draw.io</a> · <a href="assets/examples/sequence.json">모델</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/examples/erd.png" alt="ERD 예제" width="300"><br>
+      <b>ERD</b><br>
+      <a href="assets/examples/erd.drawio">draw.io</a> · <a href="assets/examples/erd.json">모델</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/examples/state.png" alt="상태도 예제" width="300"><br>
+      <b>상태도</b><br>
+      <a href="assets/examples/state.drawio">draw.io</a> · <a href="assets/examples/state.json">모델</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/examples/organization.png" alt="조직도 예제" width="300"><br>
+      <b>조직도</b><br>
+      <a href="assets/examples/organization.drawio">draw.io</a> · <a href="assets/examples/organization.json">모델</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="assets/examples/mindmap.png" alt="마인드맵 예제" width="300"><br>
+      <b>마인드맵</b><br>
+      <a href="assets/examples/mindmap.drawio">draw.io</a> · <a href="assets/examples/mindmap.json">모델</a>
+    </td>
+    <td></td>
+  </tr>
+</table>
 
 ## Codex에서 사용
 
