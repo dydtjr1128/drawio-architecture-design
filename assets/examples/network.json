@@ -1,0 +1,173 @@
+{
+  "title": "네트워크 구성 예시",
+  "width": 1400,
+  "height": 850,
+  "groups": [
+    {
+      "id": "vpc",
+      "title": "운영 네트워크 · 예시",
+      "x": 300,
+      "y": 150,
+      "w": 1040,
+      "h": 570
+    },
+    {
+      "id": "public",
+      "parent": "vpc",
+      "title": "공개 영역",
+      "x": 320,
+      "y": 205,
+      "w": 300,
+      "h": 290
+    },
+    {
+      "id": "private",
+      "parent": "vpc",
+      "title": "내부 영역",
+      "x": 650,
+      "y": 205,
+      "w": 660,
+      "h": 290
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "title": "외부 사용자",
+      "x": 45,
+      "y": 250,
+      "w": 180,
+      "h": 190,
+      "shape": "card",
+      "icon": "client",
+      "title_size": 18,
+      "details": [
+        "HTTPS"
+      ]
+    },
+    {
+      "id": "gateway",
+      "title": "Gateway",
+      "x": 350,
+      "y": 250,
+      "w": 240,
+      "h": 190,
+      "shape": "card",
+      "parent": "public",
+      "icon": "service",
+      "details": [
+        "요청 라우팅"
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Application",
+      "x": 690,
+      "y": 250,
+      "w": 240,
+      "h": 190,
+      "shape": "card",
+      "parent": "private",
+      "icon": "service",
+      "details": [
+        "비즈니스 처리"
+      ]
+    },
+    {
+      "id": "db",
+      "title": "Database",
+      "x": 1030,
+      "y": 250,
+      "w": 240,
+      "h": 190,
+      "shape": "card",
+      "parent": "private",
+      "icon": "database",
+      "details": [
+        "영속 데이터"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "request",
+      "source": "client",
+      "target": "gateway",
+      "points": [
+        [
+          225,
+          345
+        ],
+        [
+          350,
+          345
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "HTTPS",
+        "x": 230,
+        "y": 295,
+        "w": 115,
+        "h": 30
+      }
+    },
+    {
+      "id": "route",
+      "source": "gateway",
+      "target": "app",
+      "points": [
+        [
+          590,
+          345
+        ],
+        [
+          690,
+          345
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "라우팅",
+        "x": 590,
+        "y": 295,
+        "w": 100,
+        "h": 30
+      }
+    },
+    {
+      "id": "query",
+      "source": "app",
+      "target": "db",
+      "points": [
+        [
+          930,
+          345
+        ],
+        [
+          1030,
+          345
+        ]
+      ],
+      "kind": "analysis",
+      "label": {
+        "text": "SQL",
+        "x": 930,
+        "y": 295,
+        "w": 100,
+        "h": 30
+      }
+    }
+  ],
+  "legend": [
+    {
+      "kind": "data",
+      "text": "요청 경로"
+    },
+    {
+      "kind": "analysis",
+      "text": "데이터 조회"
+    }
+  ],
+  "type": "network"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "sequence",
+  "components": 3,
+  "badges": 0,
+  "connections": 5,
+  "editable": true,
+  "renderer": "shared model / Chromium SVG preview",
+  "canvas": [
+    1400,
+    980
+  ],
+  "png": [
+    2800,
+    1960
+  ],
+  "text_checks": 11,
+  "layout_errors": [],
+  "separate_svg_created": false
+}

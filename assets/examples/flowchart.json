@@ -1,0 +1,176 @@
+{
+  "title": "요청 처리 흐름",
+  "width": 1400,
+  "height": 900,
+  "nodes": [
+    {
+      "id": "start",
+      "title": "시작",
+      "x": 80,
+      "y": 340,
+      "w": 180,
+      "h": 90,
+      "shape": "terminator"
+    },
+    {
+      "id": "check",
+      "title": "요청 검증",
+      "x": 330,
+      "y": 325,
+      "w": 220,
+      "h": 120,
+      "shape": "process"
+    },
+    {
+      "id": "decision",
+      "title": "유효한가?",
+      "x": 640,
+      "y": 275,
+      "w": 260,
+      "h": 220,
+      "shape": "decision"
+    },
+    {
+      "id": "complete",
+      "title": "처리 완료",
+      "x": 1030,
+      "y": 340,
+      "w": 220,
+      "h": 90,
+      "shape": "terminator"
+    },
+    {
+      "id": "reject",
+      "title": "오류 안내",
+      "x": 660,
+      "y": 625,
+      "w": 220,
+      "h": 100,
+      "shape": "process"
+    }
+  ],
+  "edge_styles": {
+    "reject": {
+      "color": "#be6c18",
+      "dashed": true
+    }
+  },
+  "edges": [
+    {
+      "id": "receive",
+      "source": "start",
+      "target": "check",
+      "points": [
+        [
+          260,
+          385
+        ],
+        [
+          330,
+          385
+        ]
+      ],
+      "kind": "flow"
+    },
+    {
+      "id": "validate",
+      "source": "check",
+      "target": "decision",
+      "points": [
+        [
+          550,
+          385
+        ],
+        [
+          640,
+          385
+        ]
+      ],
+      "kind": "flow"
+    },
+    {
+      "id": "yes",
+      "source": "decision",
+      "target": "complete",
+      "points": [
+        [
+          900,
+          385
+        ],
+        [
+          1030,
+          385
+        ]
+      ],
+      "kind": "flow",
+      "label": {
+        "text": "예",
+        "x": 915,
+        "y": 335,
+        "w": 100,
+        "h": 30
+      }
+    },
+    {
+      "id": "no",
+      "source": "decision",
+      "target": "reject",
+      "points": [
+        [
+          770,
+          495
+        ],
+        [
+          770,
+          625
+        ]
+      ],
+      "kind": "reject",
+      "label": {
+        "text": "아니오",
+        "x": 790,
+        "y": 540,
+        "w": 100,
+        "h": 30
+      }
+    },
+    {
+      "id": "retry",
+      "source": "reject",
+      "target": "check",
+      "points": [
+        [
+          660,
+          675
+        ],
+        [
+          440,
+          675
+        ],
+        [
+          440,
+          445
+        ]
+      ],
+      "kind": "reject",
+      "label": {
+        "text": "수정 후 재시도",
+        "x": 270,
+        "y": 540,
+        "w": 160,
+        "h": 30
+      }
+    }
+  ],
+  "legend": [
+    {
+      "kind": "flow",
+      "text": "정상 흐름"
+    },
+    {
+      "kind": "reject",
+      "text": "예외·재시도"
+    }
+  ],
+  "type": "flowchart"
+}

@@ -1,0 +1,182 @@
+{
+  "title": "조직·책임 구조",
+  "width": 1400,
+  "height": 880,
+  "nodes": [
+    {
+      "id": "product",
+      "title": "제품 조직",
+      "x": 560,
+      "y": 170,
+      "w": 280,
+      "h": 110,
+      "shape": "process"
+    },
+    {
+      "id": "planning",
+      "title": "제품팀",
+      "x": 100,
+      "y": 420,
+      "w": 280,
+      "h": 110,
+      "shape": "process"
+    },
+    {
+      "id": "engineering",
+      "title": "개발팀",
+      "x": 560,
+      "y": 420,
+      "w": 280,
+      "h": 110,
+      "shape": "process"
+    },
+    {
+      "id": "operations",
+      "title": "운영팀",
+      "x": 1020,
+      "y": 420,
+      "w": 280,
+      "h": 110,
+      "shape": "process"
+    },
+    {
+      "id": "service",
+      "title": "서비스",
+      "x": 440,
+      "y": 680,
+      "w": 220,
+      "h": 90,
+      "shape": "process"
+    },
+    {
+      "id": "platform",
+      "title": "플랫폼",
+      "x": 760,
+      "y": 680,
+      "w": 220,
+      "h": 90,
+      "shape": "process"
+    }
+  ],
+  "edges": [
+    {
+      "id": "planning_line",
+      "source": "product",
+      "target": "planning",
+      "points": [
+        [
+          700,
+          280
+        ],
+        [
+          700,
+          350
+        ],
+        [
+          240,
+          350
+        ],
+        [
+          240,
+          420
+        ]
+      ],
+      "kind": "hierarchy"
+    },
+    {
+      "id": "engineering_line",
+      "source": "product",
+      "target": "engineering",
+      "points": [
+        [
+          700,
+          280
+        ],
+        [
+          700,
+          420
+        ]
+      ],
+      "kind": "hierarchy"
+    },
+    {
+      "id": "operations_line",
+      "source": "product",
+      "target": "operations",
+      "points": [
+        [
+          700,
+          280
+        ],
+        [
+          700,
+          350
+        ],
+        [
+          1160,
+          350
+        ],
+        [
+          1160,
+          420
+        ]
+      ],
+      "kind": "hierarchy"
+    },
+    {
+      "id": "service_line",
+      "source": "engineering",
+      "target": "service",
+      "points": [
+        [
+          700,
+          530
+        ],
+        [
+          700,
+          600
+        ],
+        [
+          550,
+          600
+        ],
+        [
+          550,
+          680
+        ]
+      ],
+      "kind": "hierarchy"
+    },
+    {
+      "id": "platform_line",
+      "source": "engineering",
+      "target": "platform",
+      "points": [
+        [
+          700,
+          530
+        ],
+        [
+          700,
+          600
+        ],
+        [
+          870,
+          600
+        ],
+        [
+          870,
+          680
+        ]
+      ],
+      "kind": "hierarchy"
+    }
+  ],
+  "legend": [
+    {
+      "kind": "hierarchy",
+      "text": "보고·소속 관계"
+    }
+  ],
+  "type": "organization"
+}

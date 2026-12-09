@@ -1,0 +1,158 @@
+{
+  "title": "다이어그램 설계 마인드맵",
+  "width": 1400,
+  "height": 1000,
+  "nodes": [
+    {
+      "id": "topic",
+      "title": "다이어그램",
+      "x": 540,
+      "y": 420,
+      "w": 320,
+      "h": 150,
+      "shape": "ellipse",
+      "fill": "#eaf2fa"
+    },
+    {
+      "id": "structure",
+      "title": "구조",
+      "x": 100,
+      "y": 220,
+      "w": 260,
+      "h": 110,
+      "shape": "process",
+      "details": [
+        "구성 요소·관계"
+      ],
+      "stroke": "#2563a6"
+    },
+    {
+      "id": "appearance",
+      "title": "표현",
+      "x": 1040,
+      "y": 220,
+      "w": 260,
+      "h": 110,
+      "shape": "process",
+      "details": [
+        "도형·색·연결선"
+      ],
+      "stroke": "#ad1457"
+    },
+    {
+      "id": "validation",
+      "title": "검증",
+      "x": 100,
+      "y": 730,
+      "w": 260,
+      "h": 110,
+      "shape": "process",
+      "details": [
+        "의미·배치·가독성"
+      ],
+      "stroke": "#be6c18"
+    },
+    {
+      "id": "delivery",
+      "title": "전달",
+      "x": 1040,
+      "y": 730,
+      "w": 260,
+      "h": 110,
+      "shape": "process",
+      "details": [
+        "draw.io · PNG"
+      ],
+      "stroke": "#17866e"
+    }
+  ],
+  "edge_styles": {
+    "structure": {
+      "color": "#2563a6",
+      "end_arrow": "none"
+    },
+    "appearance": {
+      "color": "#ad1457",
+      "end_arrow": "none"
+    },
+    "validation": {
+      "color": "#be6c18",
+      "end_arrow": "none"
+    },
+    "delivery": {
+      "color": "#17866e",
+      "end_arrow": "none"
+    }
+  },
+  "edges": [
+    {
+      "id": "structure_line",
+      "source": "topic",
+      "target": "structure",
+      "points": [
+        [
+          540,
+          495
+        ],
+        [
+          360,
+          275
+        ]
+      ],
+      "kind": "structure",
+      "routing": "straight"
+    },
+    {
+      "id": "appearance_line",
+      "source": "topic",
+      "target": "appearance",
+      "points": [
+        [
+          860,
+          495
+        ],
+        [
+          1040,
+          275
+        ]
+      ],
+      "kind": "appearance",
+      "routing": "straight"
+    },
+    {
+      "id": "validation_line",
+      "source": "topic",
+      "target": "validation",
+      "points": [
+        [
+          540,
+          495
+        ],
+        [
+          360,
+          785
+        ]
+      ],
+      "kind": "validation",
+      "routing": "straight"
+    },
+    {
+      "id": "delivery_line",
+      "source": "topic",
+      "target": "delivery",
+      "points": [
+        [
+          860,
+          495
+        ],
+        [
+          1040,
+          785
+        ]
+      ],
+      "kind": "delivery",
+      "routing": "straight"
+    }
+  ],
+  "type": "mindmap"
+}

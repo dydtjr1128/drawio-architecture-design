@@ -1,0 +1,196 @@
+{
+  "title": "작업 상태 전이",
+  "width": 1400,
+  "height": 850,
+  "nodes": [
+    {
+      "id": "initial",
+      "title": "",
+      "x": 80,
+      "y": 350,
+      "w": 40,
+      "h": 40,
+      "shape": "circle",
+      "fill": "#213247"
+    },
+    {
+      "id": "idle",
+      "title": "대기",
+      "x": 250,
+      "y": 310,
+      "w": 230,
+      "h": 120,
+      "shape": "process"
+    },
+    {
+      "id": "running",
+      "title": "처리 중",
+      "x": 650,
+      "y": 310,
+      "w": 230,
+      "h": 120,
+      "shape": "process"
+    },
+    {
+      "id": "final",
+      "title": "",
+      "x": 1130,
+      "y": 350,
+      "w": 40,
+      "h": 40,
+      "shape": "final",
+      "stroke": "#213247"
+    },
+    {
+      "id": "failed",
+      "title": "실패",
+      "x": 650,
+      "y": 590,
+      "w": 230,
+      "h": 110,
+      "shape": "process"
+    }
+  ],
+  "edges": [
+    {
+      "id": "begin",
+      "source": "initial",
+      "target": "idle",
+      "points": [
+        [
+          120,
+          370
+        ],
+        [
+          250,
+          370
+        ]
+      ],
+      "kind": "transition",
+      "label": {
+        "text": "시작",
+        "x": 140,
+        "y": 320,
+        "w": 100,
+        "h": 30
+      }
+    },
+    {
+      "id": "request",
+      "source": "idle",
+      "target": "running",
+      "points": [
+        [
+          480,
+          370
+        ],
+        [
+          650,
+          370
+        ]
+      ],
+      "kind": "transition",
+      "label": {
+        "text": "작업 요청",
+        "x": 500,
+        "y": 320,
+        "w": 130,
+        "h": 30
+      }
+    },
+    {
+      "id": "success",
+      "source": "running",
+      "target": "final",
+      "points": [
+        [
+          880,
+          370
+        ],
+        [
+          1130,
+          370
+        ]
+      ],
+      "kind": "transition",
+      "label": {
+        "text": "성공",
+        "x": 930,
+        "y": 320,
+        "w": 140,
+        "h": 30
+      }
+    },
+    {
+      "id": "failure",
+      "source": "running",
+      "target": "failed",
+      "points": [
+        [
+          765,
+          430
+        ],
+        [
+          765,
+          590
+        ]
+      ],
+      "kind": "control",
+      "label": {
+        "text": "오류",
+        "x": 785,
+        "y": 495,
+        "w": 100,
+        "h": 30
+      }
+    },
+    {
+      "id": "retry",
+      "source": "failed",
+      "target": "idle",
+      "points": [
+        [
+          650,
+          645
+        ],
+        [
+          365,
+          645
+        ],
+        [
+          365,
+          430
+        ]
+      ],
+      "kind": "control",
+      "label": {
+        "text": "재시도",
+        "x": 410,
+        "y": 595,
+        "w": 160,
+        "h": 32
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "end-caption",
+      "text": "종료",
+      "x": 1080,
+      "y": 405,
+      "w": 140,
+      "h": 32
+    }
+  ],
+  "legend": [
+    {
+      "kind": "transition",
+      "text": "상태 전이"
+    },
+    {
+      "kind": "control",
+      "text": "예외·재시도"
+    }
+  ],
+  "type": "state"
+}

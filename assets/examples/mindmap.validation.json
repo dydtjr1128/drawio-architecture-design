@@ -1,0 +1,19 @@
+{
+  "type": "mindmap",
+  "components": 5,
+  "badges": 0,
+  "connections": 4,
+  "editable": true,
+  "renderer": "shared model / Chromium SVG preview",
+  "canvas": [
+    1400,
+    1000
+  ],
+  "png": [
+    2800,
+    2000
+  ],
+  "text_checks": 10,
+  "layout_errors": [],
+  "separate_svg_created": false
+}

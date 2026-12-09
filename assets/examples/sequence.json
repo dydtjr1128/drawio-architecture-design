@@ -1,0 +1,170 @@
+{
+  "title": "요청·저장 시퀀스",
+  "width": 1400,
+  "height": 980,
+  "nodes": [
+    {
+      "id": "client",
+      "title": "클라이언트",
+      "x": 160,
+      "y": 180,
+      "w": 220,
+      "h": 650,
+      "shape": "lifeline"
+    },
+    {
+      "id": "api",
+      "title": "API",
+      "x": 590,
+      "y": 180,
+      "w": 220,
+      "h": 650,
+      "shape": "lifeline"
+    },
+    {
+      "id": "db",
+      "title": "Database",
+      "x": 1020,
+      "y": 180,
+      "w": 220,
+      "h": 650,
+      "shape": "lifeline"
+    }
+  ],
+  "edges": [
+    {
+      "id": "request",
+      "source": "client",
+      "target": "api",
+      "points": [
+        [
+          270,
+          320
+        ],
+        [
+          700,
+          320
+        ]
+      ],
+      "kind": "message",
+      "label": {
+        "text": "1. 요청",
+        "x": 350,
+        "y": 270,
+        "w": 270,
+        "h": 32
+      }
+    },
+    {
+      "id": "verify",
+      "source": "api",
+      "target": "api",
+      "points": [
+        [
+          700,
+          410
+        ],
+        [
+          900,
+          410
+        ],
+        [
+          900,
+          470
+        ],
+        [
+          700,
+          470
+        ]
+      ],
+      "kind": "message",
+      "label": {
+        "text": "2. 검증",
+        "x": 730,
+        "y": 420,
+        "w": 150,
+        "h": 32
+      }
+    },
+    {
+      "id": "write",
+      "source": "api",
+      "target": "db",
+      "points": [
+        [
+          700,
+          550
+        ],
+        [
+          1130,
+          550
+        ]
+      ],
+      "kind": "message",
+      "label": {
+        "text": "3. 데이터 저장",
+        "x": 780,
+        "y": 500,
+        "w": 270,
+        "h": 32
+      }
+    },
+    {
+      "id": "stored",
+      "source": "db",
+      "target": "api",
+      "points": [
+        [
+          1130,
+          650
+        ],
+        [
+          700,
+          650
+        ]
+      ],
+      "kind": "return",
+      "label": {
+        "text": "4. 저장 결과",
+        "x": 780,
+        "y": 600,
+        "w": 270,
+        "h": 32
+      }
+    },
+    {
+      "id": "response",
+      "source": "api",
+      "target": "client",
+      "points": [
+        [
+          700,
+          750
+        ],
+        [
+          270,
+          750
+        ]
+      ],
+      "kind": "return",
+      "label": {
+        "text": "5. 응답",
+        "x": 350,
+        "y": 700,
+        "w": 270,
+        "h": 32
+      }
+    }
+  ],
+  "legend": [
+    {
+      "kind": "message",
+      "text": "호출"
+    },
+    {
+      "kind": "return",
+      "text": "반환"
+    }
+  ],
+  "type": "sequence"
+}

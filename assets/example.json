@@ -1,0 +1,578 @@
+{
+  "title": "데이터 플랫폼 아키텍처",
+  "subtitle": "스타일 예시 · 값과 정책은 구성에 맞게 변경",
+  "width": 2200,
+  "height": 1270,
+  "groups": [
+    {
+      "id": "azure",
+      "x": 235,
+      "y": 120,
+      "w": 1690,
+      "h": 1040,
+      "title": "Azure 환경 (논리 구성 · 네트워크 상세 생략)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "clients",
+      "x": 35,
+      "y": 235,
+      "w": 160,
+      "h": 190,
+      "title": "제품 클라이언트",
+      "details": [
+        "PC · 모바일",
+        "로그 전송"
+      ],
+      "icon": "client",
+      "parent": "1",
+      "title_size": 18.5
+    },
+    {
+      "id": "agw",
+      "x": 275,
+      "y": 235,
+      "w": 170,
+      "h": 190,
+      "title": "AGW",
+      "details": [
+        "Application Gateway"
+      ],
+      "icon": "azure-gateway",
+      "parent": "azure",
+      "title_size": 18.5,
+      "detail_size": 16
+    },
+    {
+      "id": "api",
+      "x": 525,
+      "y": 235,
+      "w": 260,
+      "h": 190,
+      "title": "수집 API (Ingestion)",
+      "details": [
+        "AKS 워크로드",
+        "HTTP 수신 · 검증"
+      ],
+      "icon": "azure-kubernetes",
+      "parent": "azure",
+      "badge": "KEDA Auto Scaling"
+    },
+    {
+      "id": "hub",
+      "x": 865,
+      "y": 235,
+      "w": 240,
+      "h": 190,
+      "title": "Event Hubs",
+      "details": [
+        "Kafka endpoint"
+      ],
+      "icon": "azure-event-hubs",
+      "parent": "azure"
+    },
+    {
+      "id": "writer",
+      "x": 1185,
+      "y": 235,
+      "w": 290,
+      "h": 190,
+      "title": "적재 워커 (Lake Writer)",
+      "details": [
+        "AKS 워크로드",
+        "메타데이터 보강",
+        "유형별 변환 · Parquet 생성"
+      ],
+      "icon": "azure-kubernetes",
+      "parent": "azure",
+      "badge": "KEDA Auto Scaling"
+    },
+    {
+      "id": "source",
+      "x": 1555,
+      "y": 235,
+      "w": 300,
+      "h": 190,
+      "title": "원본 ADLS Gen2",
+      "details": [
+        "계정: raw-example",
+        "컨테이너: events",
+        "Parquet · UTC 일자 파티션"
+      ],
+      "icon": "azure-storage",
+      "parent": "azure"
+    },
+    {
+      "id": "db",
+      "x": 1555,
+      "y": 580,
+      "w": 300,
+      "h": 140,
+      "title": "Azure Databricks",
+      "details": [
+        "외부 테이블 · Compaction Job"
+      ],
+      "icon": "azure-databricks",
+      "parent": "azure"
+    },
+    {
+      "id": "analyst",
+      "x": 1225,
+      "y": 580,
+      "w": 240,
+      "h": 140,
+      "title": "분석 사용자",
+      "details": [
+        "SQL · Notebook"
+      ],
+      "icon": "user",
+      "parent": "azure"
+    },
+    {
+      "id": "function",
+      "x": 1225,
+      "y": 935,
+      "w": 240,
+      "h": 130,
+      "title": "Azure Functions",
+      "details": [
+        "Timer Trigger"
+      ],
+      "icon": "azure-functions",
+      "parent": "azure",
+      "icon_size": 42,
+      "title_y": 60,
+      "detail_y": 89,
+      "stroke": "#dfc5a8"
+    },
+    {
+      "id": "adf",
+      "x": 900,
+      "y": 850,
+      "w": 240,
+      "h": 150,
+      "title": "Azure Data Factory",
+      "details": [
+        "Binary Copy · 설치앱 파일",
+        "UTC 전일 폴더 복사"
+      ],
+      "icon": "azure-data-factory",
+      "parent": "azure"
+    },
+    {
+      "id": "share",
+      "x": 1555,
+      "y": 850,
+      "w": 300,
+      "h": 215,
+      "title": "공유용 ADLS Gen2",
+      "details": [
+        "계정: delivery-example",
+        "컨테이너: exports",
+        "파일 보관 정책 적용"
+      ],
+      "icon": "azure-storage",
+      "parent": "azure"
+    },
+    {
+      "id": "recipient",
+      "x": 1990,
+      "y": 850,
+      "w": 170,
+      "h": 140,
+      "title": "파일 수신자",
+      "details": [
+        "SFTP 클라이언트"
+      ],
+      "icon": "download",
+      "parent": "1",
+      "title_size": 18.5
+    },
+    {
+      "id": "sftp",
+      "parent": "share",
+      "appearance": "badge",
+      "x": 1630,
+      "y": 1030,
+      "w": 150,
+      "h": 28,
+      "title": "SFTP 기능"
+    }
+  ],
+  "edges": [
+    {
+      "id": "http",
+      "source": "clients",
+      "target": "agw",
+      "points": [
+        [
+          195,
+          330
+        ],
+        [
+          275,
+          330
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "HTTPS",
+        "x": 145.0,
+        "y": 292,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "route",
+      "source": "agw",
+      "target": "api",
+      "points": [
+        [
+          445,
+          330
+        ],
+        [
+          525,
+          330
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "라우팅",
+        "x": 395.0,
+        "y": 292,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "publish",
+      "source": "api",
+      "target": "hub",
+      "points": [
+        [
+          785,
+          330
+        ],
+        [
+          865,
+          330
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "발행",
+        "x": 735.0,
+        "y": 292,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "consume",
+      "source": "hub",
+      "target": "writer",
+      "points": [
+        [
+          1105,
+          330
+        ],
+        [
+          1185,
+          330
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "소비",
+        "x": 1055.0,
+        "y": 292,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "parquet",
+      "source": "writer",
+      "target": "source",
+      "points": [
+        [
+          1475,
+          330
+        ],
+        [
+          1555,
+          330
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "Parquet\n게시",
+        "x": 1425.0,
+        "y": 267,
+        "w": 180,
+        "h": 48,
+        "align": "center"
+      }
+    },
+    {
+      "id": "read",
+      "source": "source",
+      "target": "db",
+      "points": [
+        [
+          1605,
+          425
+        ],
+        [
+          1605,
+          580
+        ]
+      ],
+      "kind": "analysis",
+      "label": {
+        "text": "Parquet 읽기",
+        "x": 1625,
+        "y": 490,
+        "w": 180,
+        "h": 24,
+        "align": "left"
+      }
+    },
+    {
+      "id": "compact",
+      "source": "db",
+      "target": "source",
+      "points": [
+        [
+          1795,
+          580
+        ],
+        [
+          1795,
+          425
+        ]
+      ],
+      "kind": "analysis",
+      "label": {
+        "text": "컴팩션 Job\n같은 일자\noverwrite",
+        "x": 1810,
+        "y": 452,
+        "w": 180,
+        "h": 72,
+        "align": "left"
+      }
+    },
+    {
+      "id": "result",
+      "source": "db",
+      "target": "analyst",
+      "points": [
+        [
+          1555,
+          650
+        ],
+        [
+          1465,
+          650
+        ]
+      ],
+      "kind": "analysis",
+      "label": {
+        "text": "조회 결과",
+        "x": 1420.0,
+        "y": 614,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "research-job",
+      "source": "db",
+      "target": "db",
+      "points": [
+        [
+          1630,
+          720
+        ],
+        [
+          1630,
+          770
+        ],
+        [
+          1830,
+          770
+        ],
+        [
+          1830,
+          720
+        ]
+      ],
+      "kind": "analysis",
+      "label": {
+        "text": "분석 Job",
+        "x": 1640.0,
+        "y": 734,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "copy-input",
+      "source": "source",
+      "target": "adf",
+      "points": [
+        [
+          1575,
+          425
+        ],
+        [
+          1575,
+          510
+        ],
+        [
+          1020,
+          510
+        ],
+        [
+          1020,
+          850
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "날짜별 파일 읽기",
+        "x": 1160.0,
+        "y": 475,
+        "w": 260,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "copy-output",
+      "source": "adf",
+      "target": "share",
+      "points": [
+        [
+          1140,
+          920
+        ],
+        [
+          1555,
+          920
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "파일 복제",
+        "x": 1257.0,
+        "y": 884,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "download",
+      "source": "share",
+      "target": "recipient",
+      "points": [
+        [
+          1855,
+          920
+        ],
+        [
+          1990,
+          920
+        ]
+      ],
+      "kind": "data",
+      "label": {
+        "text": "SFTP 다운로드",
+        "x": 1832.0,
+        "y": 884,
+        "w": 180,
+        "h": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sftp-control",
+      "source": "function",
+      "target": "sftp",
+      "points": [
+        [
+          1465,
+          1000
+        ],
+        [
+          1520,
+          1000
+        ],
+        [
+          1520,
+          1044
+        ],
+        [
+          1630,
+          1044
+        ]
+      ],
+      "kind": "control",
+      "label": {
+        "text": "SFTP 개방·종료 제어\n운영 시간은 설정값 기준",
+        "x": 1185.0,
+        "y": 1074,
+        "w": 320,
+        "h": 48,
+        "align": "center"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": "aks-note",
+      "text": "수집 API와 적재 워커는 동일 AKS 클러스터에서 실행",
+      "x": 525,
+      "y": 450,
+      "w": 900,
+      "h": 30,
+      "size": 16,
+      "align": "left"
+    },
+    {
+      "id": "storage-policy",
+      "text": "수명주기 정책\n파일 보관 조건은 별도 설정",
+      "x": 1510,
+      "y": 168,
+      "w": 390,
+      "h": 56,
+      "size": 16,
+      "align": "center"
+    }
+  ],
+  "legend": [
+    {
+      "kind": "data",
+      "text": "메시지·파일 이동"
+    },
+    {
+      "kind": "analysis",
+      "text": "조회·컴팩션"
+    },
+    {
+      "kind": "control",
+      "text": "접속 설정 제어"
+    }
+  ],
+  "footer": "SFTP는 공유용 Storage account의 기능"
+}

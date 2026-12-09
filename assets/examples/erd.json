@@ -1,0 +1,105 @@
+{
+  "title": "주문 데이터 관계",
+  "width": 1400,
+  "height": 800,
+  "nodes": [
+    {
+      "id": "users",
+      "title": "users",
+      "x": 90,
+      "y": 230,
+      "w": 320,
+      "h": 240,
+      "shape": "entity",
+      "fields": [
+        "PK id: UUID",
+        "name: string",
+        "created_at: timestamp"
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "orders",
+      "x": 540,
+      "y": 230,
+      "w": 320,
+      "h": 240,
+      "shape": "entity",
+      "fields": [
+        "PK id: UUID",
+        "FK user_id: UUID",
+        "total: decimal"
+      ]
+    },
+    {
+      "id": "items",
+      "title": "order_items",
+      "x": 990,
+      "y": 230,
+      "w": 320,
+      "h": 240,
+      "shape": "entity",
+      "fields": [
+        "PK id: UUID",
+        "FK order_id: UUID",
+        "FK product_id: UUID",
+        "quantity: integer"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "user_orders",
+      "source": "users",
+      "target": "orders",
+      "points": [
+        [
+          410,
+          350
+        ],
+        [
+          540,
+          350
+        ]
+      ],
+      "kind": "relationship",
+      "label": {
+        "text": "1 : N",
+        "x": 420,
+        "y": 300,
+        "w": 110,
+        "h": 30
+      }
+    },
+    {
+      "id": "order_items",
+      "source": "orders",
+      "target": "items",
+      "points": [
+        [
+          860,
+          350
+        ],
+        [
+          990,
+          350
+        ]
+      ],
+      "kind": "relationship",
+      "label": {
+        "text": "1 : N",
+        "x": 870,
+        "y": 300,
+        "w": 110,
+        "h": 30
+      }
+    }
+  ],
+  "legend": [
+    {
+      "kind": "relationship",
+      "text": "관계 · 카디널리티"
+    }
+  ],
+  "type": "erd"
+}

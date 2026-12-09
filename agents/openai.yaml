@@ -1,0 +1,4 @@
+interface:
+  display_name: "draw.io 다이어그램"
+  short_description: "아키텍처·흐름도·시퀀스·ERD 등을 편집 가능한 draw.io와 PNG로 생성"
+  default_prompt: "$drawio-architecture 스킬로 내용을 가장 잘 설명하는 다이어그램 유형을 선택해 편집 가능한 draw.io와 PNG를 만들어줘."

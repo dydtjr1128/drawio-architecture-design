@@ -1,0 +1,19 @@
+{
+  "type": "state",
+  "components": 5,
+  "badges": 0,
+  "connections": 5,
+  "editable": true,
+  "renderer": "shared model / Chromium SVG preview",
+  "canvas": [
+    1400,
+    850
+  ],
+  "png": [
+    2800,
+    1700
+  ],
+  "text_checks": 12,
+  "layout_errors": [],
+  "separate_svg_created": false
+}

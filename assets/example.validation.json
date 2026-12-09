@@ -1,0 +1,19 @@
+{
+  "type": "architecture",
+  "components": 12,
+  "badges": 1,
+  "connections": 13,
+  "editable": true,
+  "renderer": "shared model / Chromium SVG preview",
+  "canvas": [
+    2200,
+    1270
+  ],
+  "png": [
+    4400,
+    2540
+  ],
+  "text_checks": 58,
+  "layout_errors": [],
+  "separate_svg_created": false
+}

@@ -1,0 +1,13 @@
+{
+  "name": "drawio-architecture-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editable draw.io diagrams and PNG previews for multiple diagram types",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "examples": "node scripts/render_examples.mjs"
+  },
+  "devDependencies": {"playwright": "1.62.1"}
+}
