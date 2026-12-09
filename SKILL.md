@@ -1,11 +1,13 @@
 ---
 name: drawio-architecture
-description: "Create or revise editable draw.io diagrams and PNG previews: architecture, networks, flowcharts, sequences, ERDs, state machines, organization charts, and mind maps. Use for diagram design from descriptions, source material, or reference images."
+description: "Create clean draw.io-style technical diagrams with official service icons, readable labels, PNG output, and editable draw.io source. Use for architecture, networks, flows, sequences, ERDs, states, and hierarchies from descriptions or references."
 ---
 
 # draw.io 다이어그램
 
-설명·코드·표·참고 이미지에서 관계를 정리하고, **편집 가능한 `.drawio`와 PNG**를 함께 만든다. 코덱스가 대상에 맞게 도형·아이콘·연결·배치를 설계하도록 안내한다. 유형별 예제와 생성 스크립트는 필요할 때 선택해서 쓰는 보조 자료다. 사용자 스타일을 우선하며, 호환성을 위해 호출 이름은 `$drawio-architecture`를 유지한다.
+설명·코드·표·참고 이미지에서 관계를 정리하고, **문서에 바로 넣을 PNG와 편집 가능한 `.drawio`**를 함께 만든다. 기본 품질 기준은 [아키텍처 예제](assets/example.png)의 공식 컬러 아이콘, 읽기 쉬운 한글, 얇은 테두리, 넉넉한 여백, 의미가 구별되는 연결선이다. 사용자 스타일을 우선하며, 호환성을 위해 호출 이름은 `$drawio-architecture`를 유지한다.
+
+코덱스가 내용·유형·배치·좌표·아이콘을 설계하고, 도구는 그 설계를 파일로 렌더링한다. 보조 스크립트에 설명을 넘기면 배치를 자동으로 결정하는 구조가 아니다. 유형별 예제와 생성 스크립트는 필요할 때 선택해서 쓴다.
 
 ## 유형 선택
 
@@ -33,7 +35,11 @@ description: "Create or revise editable draw.io diagrams and PNG previews: archi
 
 ## 참고 이미지의 스타일 적용
 
+아키텍처·네트워크 구성도나 예제 같은 스타일을 요청받으면 [제작 과정과 배치 기준](references/design-process.md)을 읽고 [기준 PNG](assets/example.png)를 직접 열어 본다. 내용 정리 → 주 흐름·영역 구분 → 텍스트·카드 크기 → 배치·연결선 → 아이콘 → 렌더링·검수 순으로 설계한다. 다른 유형에서는 해당 표기법에 이 가독성 기준을 적용한다.
+
 예제처럼 문서용 구성도를 만들 때는 흰 배경, 옅은 영역 테두리, 정돈된 서비스 카드, 읽기 쉬운 한글, 충분한 여백을 출발점으로 삼는다. 주 흐름은 한 방향으로 정렬하고 조회·제어·비동기 경로는 별도 행이나 색·점선으로 구별한다. 아이콘 크기, 카드 간격, 글자 위계와 선 두께를 일관되게 맞춘다. 흐름도·ERD·시퀀스 등은 각 유형의 표기를 우선한다.
+
+정보가 많으면 글자를 줄이거나 필수 노드·관계를 생략하기 전에 캔버스·행·영역을 늘린다. 개요와 상세로 나눌 때도 연결과 설명이 어디에 남는지 확인한다. 예제의 노드 수나 좌표를 새 구성도에 고정하지 않는다.
 
 참고 이미지에서는 시각적 표현을 가져오고, 실제 서비스·연결·수치·계정은 새 입력에 맞춰 구성한다. 이미지 생성 도구를 사용할 때도 이 배치 기준과 공식 아이콘 자료를 참고한다. 정확한 제품 아이콘이 필요하면 공식 SVG·PNG를 직접 배치한다. 생성 도구가 재해석한 로고를 공식 원본이라고 표현하지 않는다.
 
@@ -50,7 +56,7 @@ description: "Create or revise editable draw.io diagrams and PNG previews: archi
 
    Node.js와 Playwright가 필요하다. 로컬 환경에서 찾지 못하면 사용 가능한 `load_workspace_dependencies` 도구로 번들 경로를 확인한 뒤 `--module-dir <node_modules>`를 지정한다. 브라우저 경로가 필요하면 `--browser <chromium-executable>`을 사용한다. 일반 Chrome·Edge 설치도 별도 임시 프로필로 사용할 수 있다. 사용자 브라우저 프로필을 열거나 공유 설정을 변경할 필요가 없다.
 
-5. 기본 산출물은 `.drawio`, 2배 해상도 `.png`, `.validation.json`이다. 입력 모델도 결과 폴더에 보관하면 후속 수정이 쉽다. **별도 SVG 산출물은 만들지 않는다.** 아이콘을 내부 SVG 자산으로 쓰는 것은 가능하다. 다른 포맷은 요청 시 추가한다.
+5. 기본 산출물은 `.drawio`와 `.png`다. 보조 스크립트는 2배 해상도 PNG와 `.validation.json`도 생성한다. 입력 모델도 결과 폴더에 보관하면 후속 수정이 쉽다. **별도 SVG 산출물은 만들지 않는다.** 아이콘을 내부 SVG 자산으로 쓰는 것은 가능하다. 다른 포맷은 요청 시 추가한다.
 
 ## 확인과 전달
 
