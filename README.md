@@ -2,6 +2,8 @@
 
 설명·코드·참고 이미지에서 **편집 가능한 draw.io와 PNG**를 함께 만드는 Codex 스킬. 아키텍처뿐 아니라 흐름도·시퀀스·ERD·상태·계층·주제 관계를 표현한다.
 
+코덱스가 관계·배치·가독성을 설계할 때 참고하는 지침을 중심으로 구성했다. Azure·AWS·Google Cloud의 [공식 아이콘 자료](references/icons.md)를 참고해 필요한 서비스 아이콘을 선택한다. 예제와 JSON 생성 스크립트는 선택적으로 사용할 수 있다.
+
 | 유형 | 예제 |
 |---|---|
 | 아키텍처 | [PNG](assets/example.png) · [draw.io](assets/example.drawio) · [모델](assets/example.json) |
@@ -30,7 +32,7 @@ $drawio-architecture 스킬로 API 호출 순서를 시퀀스 다이어그램으
 $drawio-architecture 스킬로 이 테이블 정의의 PK/FK와 관계를 ERD로 정리해줘.
 ```
 
-## CLI
+## 선택적 CLI
 
 Node.js 20 이상, Playwright 및 Chromium 계열 브라우저가 필요하다. 한글은 시스템에 설치된 Malgun Gothic 또는 Noto Sans CJK 계열 폰트를 사용한다.
 
